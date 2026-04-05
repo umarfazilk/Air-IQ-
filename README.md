@@ -1,97 +1,117 @@
-# 🌫️ AirIQ – Smart Air Intelligence Platform
+<!-- ======================================== -->
 
-![AirIQ Banner](images/system_architecture.png)
+<!-- 🔥 AIRIQ ELITE README -->
 
-🚀 **IEEE Research Project | IoT | Embedded Systems | Smart Environment**
+<!-- ======================================== -->
 
-AirIQ is an industrial-grade, multi-sensor embedded IoT platform designed for **real-time indoor air quality monitoring and intelligent ventilation control**.
+<h1 align="center">🌫️ AirIQ</h1>
+<h3 align="center">Smart Air Intelligence Platform</h3>
 
----
+<p align="center">
+  <b>IEEE Research Project | Embedded Systems | IoT | Smart Environment</b>
+</p>
 
-## 📌 Overview
-
-AirIQ integrates multiple environmental sensors and processes the data using a custom **Air Score Index (ASI)** to automatically control a ventilation system.
-
-Unlike traditional systems, AirIQ focuses on:
-
-* 🧠 Intelligent decision-making
-* ⚡ Hardware stability
-* 🌐 Real-time cloud monitoring
-
----
-
-## 🎯 Features
-
-* 🌡️ Temperature & Humidity Monitoring (DHT22)
-* 🌫️ Gas Detection (MQ135 – CO₂ proxy)
-* 🧪 Dust Monitoring (DSM501A)
-* 👁️ Occupancy Detection (LD2410 Radar)
-* 🧠 Air Score Index (0–100)
-* 🌀 Smart Fan Control (Auto + Manual)
-* 🌐 Blynk IoT Dashboard
-* 💻 Local Web Server API
-* ⚡ Noise-resistant hardware design
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-ESP32-blue?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/IoT-Blynk-green?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Status-Production--Ready-success?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/License-MIT-orange?style=for-the-badge"/>
+</p>
 
 ---
 
-## 🧠 System Architecture
+## 🚀 Overview
 
+**AirIQ** is an industrial-grade, multi-sensor embedded IoT system designed for **real-time indoor air quality monitoring and adaptive ventilation control**.
+
+Unlike traditional systems, AirIQ introduces:
+
+* 🧠 Intelligent decision-making (Air Score Index)
+* ⚡ Hardware-level noise stability
+* 🔄 Closed-loop automated ventilation
+
+---
+
+## 🧠 Key Innovation
+
+### 🔥 Air Score Index (ASI)
+
+A **composite air quality metric (0–100)** derived from:
+
+* Gas concentration
+* Dust levels
+* Temperature
+* Humidity
+
+```math
+ASI = 100 - (P_{gas} + P_{dust} + P_{temp} + P_{humidity})
 ```
-Sensors → ESP32 → Air Score → Fan Control
-                     ↓
-               Blynk Cloud
+
+---
+
+## 🏗️ System Architecture
+
+<p align="center">
+  <img src="images/system_architecture.png" width="600"/>
+</p>
+
+```text
+Sensors → ESP32 → Air Score Engine → Fan Control
+                      ↓
+                 Cloud Dashboard
 ```
 
 ---
 
-## 🔧 Hardware Components
+## 🔧 Hardware Stack
 
-| Component      | Purpose         |
-| -------------- | --------------- |
-| ESP32          | Main controller |
-| MQ135          | Gas sensing     |
-| DHT22          | Temp & humidity |
-| DSM501A        | Dust detection  |
-| LD2410         | Occupancy       |
-| 12V Fan        | Ventilation     |
-| MOSFET         | Fan control     |
-| Buck Converter | 12V → 5V        |
+| Component      | Role                |
+| -------------- | ------------------- |
+| ESP32          | Core processing     |
+| MQ135          | Gas sensing         |
+| DHT22          | Temp & humidity     |
+| DSM501A        | Dust detection      |
+| LD2410         | Occupancy detection |
+| MOSFET         | Fan switching       |
+| 12V Fan        | Ventilation         |
+| Buck Converter | Power regulation    |
 
 ---
 
-## ⚡ Power & Stability Design
+## ⚡ Industrial Design Features
 
-* ⭐ Star Ground Topology
-* 🔋 470µF + 0.1µF Capacitors
+* ⭐ **Star Ground Topology** (Noise isolation)
+* 🔋 Capacitor banks (470µF + 0.1µF)
 * ⚠️ Flyback diode protection
-* 🔌 12V fused input
-* 🔽 Buck converter regulated supply
+* 🔌 12V fused input system
+* 🔽 Dedicated analog signal routing
 
 ---
 
-## 🧠 Air Score Index (ASI)
+## 🌀 Smart Control Algorithm
 
-AirIQ computes:
+### Adaptive Fan Logic
 
-```
-ASI = 100 - (Gas + Dust + Temp + Humidity penalties)
-```
+| Condition        | Action   |
+| ---------------- | -------- |
+| ASI ≤ 60 (5 sec) | Fan ON   |
+| ASI ≥ 75         | Fan OFF  |
+| Manual Mode      | Override |
 
-* 80–100 → Good ✅
-* 60–80 → Moderate ⚠️
-* <60 → Poor ❌
-
----
-
-## 🌀 Smart Fan Logic
-
-* Fan ON → ASI ≤ 60 (after 5 sec)
-* Fan OFF → ASI ≥ 75
-* Manual override via Blynk
+✔ Delay + hysteresis eliminates oscillation
+✔ Ensures stable embedded operation
 
 ---
 
-## 🌐 API Endpoint
+## 🌐 IoT Integration
+
+* 📡 Real-time monitoring via Blynk
+* 📊 Cloud dashboard visualization
+* 📱 Remote fan control
+
+---
+
+## 💻 Local API
 
 ```http
 GET /data
@@ -109,40 +129,68 @@ GET /data
 
 ---
 
-## 📊 Results
+## 📊 Performance Metrics
 
-* ⚡ Response time: ~5 sec
-* 🔄 Recovery time: 10–15 min
-* 📉 Noise: < ±2%
-* 🔋 Stable 24/7 operation
-
----
-
-## 📄 Research Paper
-
-📘 IEEE Paper available in `/docs`
+| Metric            | Value          |
+| ----------------- | -------------- |
+| Fan Response Time | ~5 sec         |
+| Air Recovery Time | 10–15 min      |
+| Sensor Noise      | < ±2%          |
+| Stability         | 24/7 operation |
 
 ---
 
-## 🚀 Future Work
+## 📸 Project Showcase
 
-* TinyML prediction
-* PWM soft-start fan
-* CO₂ NDIR sensor
-* Multi-node system
+<p align="center">
+  <img src="images/hardware_setup.jpg" width="400"/>
+  <img src="images/dashboard.png" width="400"/>
+</p>
+
+---
+
+## 📄 Research Publication
+
+📘 *AirIQ: A Multi-Sensor Embedded IoT Platform for Adaptive Indoor Air Quality Monitoring and Intelligent Ventilation Control*
+
+Available in `/docs`
+
+---
+
+## 🚀 Future Roadmap
+
+* 🤖 TinyML-based prediction
+* 🌍 Multi-node air network
+* 🌡️ NDIR CO₂ sensing
+* ⚡ PWM soft-start control
 
 ---
 
 ## 👨‍💻 Authors
 
-* Umar Fazil
+**Umar Fazil**
+Electronics Engineering
+MIT, Anna University
+
+Co-authors:
+
 * Sanjay Rajamani
 * Senthamil
-
-MIT, Anna University
 
 ---
 
 ## ⭐ Support
 
-If you like this project, give it a ⭐ on GitHub!
+If this project helped or inspired you:
+
+👉 Give it a ⭐
+👉 Fork it
+👉 Build your own AirIQ
+
+---
+
+## 🔥 Tagline
+
+> *“Not just monitoring air — intelligently controlling it.”*
+
+<!-- ======================================== -->
