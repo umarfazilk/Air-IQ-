@@ -1,99 +1,101 @@
 # 🌫️ AirIQ – Smart Air Intelligence Platform
 
-🚀 **AirIQ** is an industrial-stable, multi-sensor IoT system designed for real-time indoor air quality monitoring and intelligent ventilation control. It combines embedded systems, sensor fusion, and cloud connectivity to create a self-optimizing air environment.
+![AirIQ Banner](images/system_architecture.png)
+
+🚀 **IEEE Research Project | IoT | Embedded Systems | Smart Environment**
+
+AirIQ is an industrial-grade, multi-sensor embedded IoT platform designed for **real-time indoor air quality monitoring and intelligent ventilation control**.
 
 ---
 
 ## 📌 Overview
 
-AirIQ continuously monitors environmental conditions such as gas concentration, particulate matter, temperature, humidity, and occupancy. It processes this data using a custom **Air Score Index (ASI)** and automatically controls a ventilation fan to maintain healthy indoor air quality.
+AirIQ integrates multiple environmental sensors and processes the data using a custom **Air Score Index (ASI)** to automatically control a ventilation system.
+
+Unlike traditional systems, AirIQ focuses on:
+
+* 🧠 Intelligent decision-making
+* ⚡ Hardware stability
+* 🌐 Real-time cloud monitoring
 
 ---
 
-## 🎯 Key Features
+## 🎯 Features
 
-* 🌡️ Real-time temperature & humidity monitoring
-* 🌫️ Gas detection using MQ135 (CO₂ proxy)
-* 🧪 Dust monitoring using DSM501A
-* 👁️ Occupancy detection using LD2410 radar
-* 🧠 Air Score Index (ASI) for intelligent decision making
-* 🌀 Automated fan control with delay-hysteresis algorithm
-* 📱 Cloud monitoring via Blynk IoT
-* 💻 Local web server (JSON API endpoint)
-* ⚡ Industrial-grade power and noise-stable design
+* 🌡️ Temperature & Humidity Monitoring (DHT22)
+* 🌫️ Gas Detection (MQ135 – CO₂ proxy)
+* 🧪 Dust Monitoring (DSM501A)
+* 👁️ Occupancy Detection (LD2410 Radar)
+* 🧠 Air Score Index (0–100)
+* 🌀 Smart Fan Control (Auto + Manual)
+* 🌐 Blynk IoT Dashboard
+* 💻 Local Web Server API
+* ⚡ Noise-resistant hardware design
 
 ---
 
 ## 🧠 System Architecture
 
-Sensors → ESP32 → Air Score Algorithm → Fan Control
-              ↓
-            Cloud Dashboard (Blynk)
+```
+Sensors → ESP32 → Air Score → Fan Control
+                     ↓
+               Blynk Cloud
+```
 
 ---
 
 ## 🔧 Hardware Components
 
-* ESP32 Microcontroller
-* MQ135 Gas Sensor
-* DHT22 Temperature & Humidity Sensor
-* DSM501A Dust Sensor
-* LD2410 Presence Sensor
-* 12V DC Fan
-* MOSFET (Fan Driver)
-* Buck Converter (12V → 5V)
-* OLED Display (SSD1306)
-* 12V Power Supply (3A Recommended)
+| Component      | Purpose         |
+| -------------- | --------------- |
+| ESP32          | Main controller |
+| MQ135          | Gas sensing     |
+| DHT22          | Temp & humidity |
+| DSM501A        | Dust detection  |
+| LD2410         | Occupancy       |
+| 12V Fan        | Ventilation     |
+| MOSFET         | Fan control     |
+| Buck Converter | 12V → 5V        |
 
 ---
 
 ## ⚡ Power & Stability Design
 
-* 🔌 12V input with **inline fuse protection**
-* 🔽 Buck converter for regulated 5V output
-* ⭐ **Star grounding topology** to eliminate noise
-* 🔋 Capacitor banks for voltage stabilization
-* ⚠️ Flyback diode for fan protection
+* ⭐ Star Ground Topology
+* 🔋 470µF + 0.1µF Capacitors
+* ⚠️ Flyback diode protection
+* 🔌 12V fused input
+* 🔽 Buck converter regulated supply
 
 ---
 
-## 🧠 Software Stack
+## 🧠 Air Score Index (ASI)
 
-* Arduino IDE (ESP32 firmware)
-* Blynk IoT Platform (cloud dashboard)
-* Embedded C/C++
-* WiFi + UART communication
+AirIQ computes:
 
----
+```
+ASI = 100 - (Gas + Dust + Temp + Humidity penalties)
+```
 
-## 📊 Air Score Index (ASI)
-
-AirIQ computes a **composite air quality score (0–100)** based on:
-
-* Gas concentration
-* Dust levels
-* Temperature
-* Humidity
-
-Lower score → Poor air quality → Fan activates
+* 80–100 → Good ✅
+* 60–80 → Moderate ⚠️
+* <60 → Poor ❌
 
 ---
 
-## 🌀 Smart Fan Control Logic
+## 🌀 Smart Fan Logic
 
-* Fan turns ON when Air Score ≤ 60 for 5 seconds
-* Fan turns OFF when Air Score ≥ 75
-* Manual override via Blynk app
+* Fan ON → ASI ≤ 60 (after 5 sec)
+* Fan OFF → ASI ≥ 75
+* Manual override via Blynk
 
 ---
 
 ## 🌐 API Endpoint
 
-Local server endpoint:
-
+```http
 GET /data
-
-Returns:
+```
 
 ```json
 {
@@ -107,29 +109,27 @@ Returns:
 
 ---
 
-## 📈 Results
+## 📊 Results
 
-* ⚡ Fan response time: ~5 seconds
-* 🔄 Air recovery time: 10–15 minutes
-* 📉 Sensor noise: < ±2%
-* 🔋 Stable 24/7 operation without resets
-
----
-
-## 🚀 Future Improvements
-
-* TinyML-based predictive air quality
-* PWM soft-start fan control
-* CO₂ NDIR sensor integration
-* Multi-node mesh network
-* Mobile app enhancements
+* ⚡ Response time: ~5 sec
+* 🔄 Recovery time: 10–15 min
+* 📉 Noise: < ±2%
+* 🔋 Stable 24/7 operation
 
 ---
 
 ## 📄 Research Paper
 
-📘 IEEE Paper:
-**“AirIQ: A Multi-Sensor Embedded IoT Platform for Adaptive Indoor Air Quality Monitoring and Intelligent Ventilation Control”**
+📘 IEEE Paper available in `/docs`
+
+---
+
+## 🚀 Future Work
+
+* TinyML prediction
+* PWM soft-start fan
+* CO₂ NDIR sensor
+* Multi-node system
 
 ---
 
@@ -139,15 +139,10 @@ Returns:
 * Sanjay Rajamani
 * Senthamil
 
-Dept. of Electronics Engineering
-Madras Institute of Technology (Anna University)
+MIT, Anna University
 
 ---
 
-## 🏁 Conclusion
+## ⭐ Support
 
-AirIQ demonstrates how embedded intelligence, sensor fusion, and robust hardware design can create a scalable and reliable indoor air quality management system.
-
----
-
-⭐ If you like this project, give it a star!
+If you like this project, give it a ⭐ on GitHub!
