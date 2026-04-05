@@ -1,0 +1,151 @@
+PROJECT: Smart Air Intelligence Platform
+HARDWARE ARCHITECTURE: Industrial-Stable IoT Node
+CONTROLLER: ESP32
+POWER INPUT: 12V DC (3A minimum recommended)
+
+GOAL:
+Build a stable, noise-isolated, industrial-grade embedded system
+capable of continuous operation without resets, ADC corruption,
+or PWM instability.
+
+--------------------------------------------------
+1️⃣ POWER ARCHITECTURE
+--------------------------------------------------
+
+• 12V Adapter (3A minimum)
+• 1A inline fuse on 12V positive line (NEW ADDITION)
+• Star grounding topology (MANDATORY)
+
+12V+ splits into:
+- Fan positive
+- Buck converter IN+
+
+12V GND goes directly to:
+- ★ STAR GROUND NODE
+
+--------------------------------------------------
+2️⃣ BUCK CONVERTER (12V → 5V)
+--------------------------------------------------
+
+Buck IN+ → 12V+
+Buck IN− → Star Ground
+
+Adjust output to EXACT 5.0V before connecting.
+
+Buck OUT+ → 5V Distribution Node
+Buck OUT− → Star Ground
+
+Add:
+• 470µF electrolytic capacitor (5V rail)
+• 0.1µF ceramic capacitor
+
+--------------------------------------------------
+3️⃣ 5V DISTRIBUTION NODE
+--------------------------------------------------
+
+5V → ESP32 VIN
+5V → MQ135 VCC
+5V → LD2410 VCC
+
+3.3V (from ESP32) → DHT11 VCC
+
+--------------------------------------------------
+4️⃣ STAR GROUND TOPOLOGY
+--------------------------------------------------
+
+Create one physical ground junction.
+
+Connect separately:
+- Adapter GND
+- Buck GND
+- MOSFET Source
+- ESP32 GND
+- MQ135 GND
+- LD2410 GND
+- DHT11 GND
+
+NO daisy chaining.
+High-current and low-current paths must meet only at star node.
+
+(Advanced Improvement)
+Route MQ135 ground wire independently to star point for cleaner ADC.
+
+--------------------------------------------------
+5️⃣ FAN CONTROL CIRCUIT
+--------------------------------------------------
+
+12V+ → Fan+
+Fan− → MOSFET Drain
+MOSFET Source → Star Ground
+
+MOSFET:
+Recommended upgrade:
+Modern logic-level MOSFET (lower Rds(on))
+(IRLZ44N acceptable but not optimal)
+
+Gate circuit:
+ESP32 GPIO18 → 220Ω resistor → Gate
+10k resistor → Gate to Star Ground
+
+Flyback Diode (MANDATORY):
+Across fan terminals:
+Cathode → 12V+
+Anode → MOSFET Drain
+
+Add near fan:
+• 1000µF electrolytic
+• 0.1µF ceramic
+
+--------------------------------------------------
+6️⃣ SENSOR CONNECTIONS
+--------------------------------------------------
+
+DHT11:
+VCC → 3.3V
+GND → Star Ground
+DATA → GPIO4
+10k pull-up between DATA and 3.3V
+
+MQ135:
+VCC → 5V
+GND → Star Ground
+AOUT → Voltage Divider → GPIO34
+
+Voltage Divider:
+AOUT → 10k → GPIO34
+GPIO34 → 20k → Star Ground
+Optional 0.1µF cap from GPIO34 to GND
+
+LD2410:
+VCC → 5V
+GND → Star Ground
+TX → 100Ω resistor → GPIO16 (RX)   (NEW ADDITION)
+RX → GPIO17 (TX)
+
+--------------------------------------------------
+7️⃣ PROTECTION & STABILITY ADDITIONS (NEW)
+--------------------------------------------------
+
+• 1A fuse on 12V input
+• 100Ω series resistor on LD2410 TX
+• Capacitor banks near high-current and logic areas
+• Thick wire for fan current
+• No fan current through breadboard
+
+--------------------------------------------------
+8️⃣ SOFTWARE-LEVEL STABILITY
+--------------------------------------------------
+
+Implement PWM soft-start:
+Ramp from 0 → target speed gradually
+to reduce startup current spike.
+
+--------------------------------------------------
+FINAL HARDWARE OBJECTIVE
+--------------------------------------------------
+
+• No ESP32 reset under load
+• No ADC fluctuation during PWM
+• Clean UART communication
+• Stable 24/7 operation
+• Production-grade power routing
